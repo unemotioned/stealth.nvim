@@ -19,17 +19,36 @@ for name, style in pairs(require('stealth.config').defaults.styles) do
         assert(style.bold == false and style.italic == false, name .. ' should disable bold and italic by default')
     end
 end
+local italic_markup = {
+    htmlItalic = true,
+    htmlBoldItalic = true,
+    htmlBoldUnderlineItalic = true,
+    htmlUnderlineItalic = true,
+    ['@markup.italic'] = true,
+}
 for group, definition in pairs(stealth.highlights()) do
-    assert(not definition.bold and not definition.italic, group .. ' should not request bold or italic')
+    if italic_markup[group] then
+        assert(not definition.bold and definition.italic, group .. ' should use italic by default')
+    else
+        assert(not definition.bold and not definition.italic, group .. ' should not request bold or italic')
+    end
     local resolved = vim.api.nvim_get_hl(0, { name = group, link = false })
-    assert(not resolved.bold and not resolved.italic, group .. ' should not resolve to bold or italic')
+    if italic_markup[group] then
+        assert(not resolved.bold and resolved.italic, group .. ' should resolve to italic by default')
+    else
+        assert(not resolved.bold and not resolved.italic, group .. ' should not resolve to bold or italic')
+    end
 end
 for group, definition in pairs(vim.api.nvim_get_hl(0, {})) do
     local cterm = definition.cterm or {}
-    assert(
-        not definition.bold and not definition.italic and not cterm.bold and not cterm.italic,
-        group .. ' should not be bold or italic by default'
-    )
+    if italic_markup[group] then
+        assert(not definition.bold and definition.italic and not cterm.bold, group .. ' should be italic by default')
+    else
+        assert(
+            not definition.bold and not definition.italic and not cterm.bold and not cterm.italic,
+            group .. ' should not be bold or italic by default'
+        )
+    end
 end
 assert(vim.api.nvim_get_hl(0, { name = '@markup.link' }).underline, 'Link underline should be preserved')
 assert(
@@ -644,7 +663,15 @@ for group in pairs(stealth.highlights()) do
 end
 
 print('--> Testing Markdown and HTML syntax font styles...')
-local function assert_plain_markup()
+local function assert_default_markup()
+    local italic_groups = {
+        htmlItalic = true,
+        htmlBoldItalic = true,
+        htmlBoldUnderlineItalic = true,
+        htmlUnderlineItalic = true,
+        markdownItalic = true,
+        markdownBoldItalic = true,
+    }
     for _, group in ipairs({
         'htmlBold',
         'htmlItalic',
@@ -658,10 +685,14 @@ local function assert_plain_markup()
     }) do
         local resolved = vim.api.nvim_get_hl(0, { name = group, link = false })
         local cterm = resolved.cterm or {}
-        assert(
-            not resolved.bold and not resolved.italic and not cterm.bold and not cterm.italic,
-            group .. ' should not be bold or italic by default'
-        )
+        if italic_groups[group] then
+            assert(not resolved.bold and resolved.italic and not cterm.bold, group .. ' should be italic by default')
+        else
+            assert(
+                not resolved.bold and not resolved.italic and not cterm.bold and not cterm.italic,
+                group .. ' should not be bold or italic by default'
+            )
+        end
     end
     for _, group in ipairs({ 'htmlBoldUnderline', 'htmlBoldUnderlineItalic', 'htmlUnderlineItalic' }) do
         assert(vim.api.nvim_get_hl(0, { name = group }).underline, group .. ' should retain its underline')
@@ -674,12 +705,12 @@ vim.cmd.colorscheme('stealth')
 vim.cmd('syntax on')
 vim.bo.filetype = 'markdown'
 assert(vim.b.current_syntax == 'markdown', 'Markdown syntax should be loaded')
-assert_plain_markup()
+assert_default_markup()
 vim.cmd.colorscheme('stealth')
-assert_plain_markup()
+assert_default_markup()
 stealth.setup({ plugins = { treesitter = false } })
 vim.cmd.colorscheme('stealth')
-assert_plain_markup()
+assert_default_markup()
 stealth.setup({
     on_highlights = function(highlights)
         highlights.htmlBold = { bold = true }

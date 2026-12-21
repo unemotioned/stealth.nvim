@@ -104,9 +104,9 @@ Stealth supports detailed customization options passed into `setup()`:
     })
     <
 
-Bold and italic are disabled by default, including for Markdown emphasis and
-themed plugin highlights. Use styles or on_highlights to enable them for
-specific groups.
+Bold and italic are disabled by default for themed syntax and plugin highlights.
+Markdown/HTML italic emphasis is enabled by default. Use on_highlights to
+disable or adjust it, or to enable bold for specific groups.
 
 The monochrome palette uses orange literals, yellow warnings and TODOs, and
 red errors. The former variant option no longer selects a palette and can be

@@ -80,7 +80,7 @@ function M.get(colors, context)
 
         ['@markup.heading'] = { fg = colors.accent },
         ['@markup.raw'] = { fg = colors.green },
-        ['@markup.italic'] = {},
+        ['@markup.italic'] = { italic = true },
         ['@markup.strong'] = {},
         ['@markup.bold'] = { link = '@markup.strong' },
         ['@markup.list'] = { fg = colors.cyan },

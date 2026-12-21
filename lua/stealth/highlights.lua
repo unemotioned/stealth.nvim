@@ -145,11 +145,11 @@ function M.setup(colors, config)
         -- Vim's Markdown syntax links its emphasis groups to these HTML groups.
         StealthPlain = {},
         htmlBold = { link = 'StealthPlain' },
-        htmlItalic = { link = 'StealthPlain' },
-        htmlBoldItalic = { link = 'StealthPlain' },
+        htmlItalic = { italic = true },
+        htmlBoldItalic = { italic = true },
         htmlBoldUnderline = { underline = true },
-        htmlBoldUnderlineItalic = { underline = true },
-        htmlUnderlineItalic = { underline = true },
+        htmlBoldUnderlineItalic = { underline = true, italic = true },
+        htmlUnderlineItalic = { underline = true, italic = true },
 
         Underlined = { underline = true },
         Ignore = { fg = colors.fg_dim },

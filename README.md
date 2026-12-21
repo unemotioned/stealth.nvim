@@ -147,9 +147,9 @@ require("stealth").setup({
 vim.cmd.colorscheme("stealth")
 ```
 
-Bold and italic are disabled by default, including for Markdown emphasis and
-themed plugin highlights. Set a syntax style to `true` or use `on_highlights`
-to enable either style for specific groups.
+Bold and italic are disabled by default for themed syntax and plugin highlights.
+Markdown/HTML italic emphasis is enabled by default; use `on_highlights` to
+disable or adjust it, or to enable bold for specific groups.
 
 With `"auto"`, sidebars and supported floating windows follow `transparent`:
 they use their dark backgrounds by default and become transparent when it is
