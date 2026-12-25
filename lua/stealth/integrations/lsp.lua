@@ -26,7 +26,7 @@ function M.get(colors)
         LspReferenceWrite = { bg = colors.bg_visual },
         LspReferenceTarget = { bg = colors.bg_visual },
         LspCodeLens = { fg = colors.fg_sub },
-        LspInlayHint = { fg = colors.comment },
+        LspInlayHint = { fg = colors.comment, bg = colors.border },
         LspSignatureActiveParameter = { fg = colors.accent, underline = true },
     }
 end
