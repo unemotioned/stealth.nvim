@@ -32,7 +32,7 @@ function M.get(colors, context)
         ['@keyword.type'] = vim.tbl_extend('force', { fg = colors.indigo }, keyword_style),
         ['@keyword.modifier'] = vim.tbl_extend('force', { fg = colors.indigo }, keyword_style),
         ['@keyword.debug'] = vim.tbl_extend('force', { fg = colors.orange }, keyword_style),
-        ['@keyword.exception'] = vim.tbl_extend('force', { fg = colors.red }, keyword_style),
+        ['@keyword.exception'] = vim.tbl_extend('force', { fg = colors.indigo }, keyword_style),
         ['@keyword.directive'] = vim.tbl_extend('force', { fg = colors.cyan }, keyword_style),
         ['@keyword.directive.define'] = vim.tbl_extend('force', { fg = colors.cyan }, keyword_style),
 
